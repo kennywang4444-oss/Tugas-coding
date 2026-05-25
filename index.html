@@ -1,0 +1,1458 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGS Academy - Sistem Pembelajaran</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --primary: #0ea5a4; /* teal */
+      --primary-strong: #0b8f87;
+      --border: rgba(14, 165, 164, 0.08);
+      --shadow: 0 20px 60px rgba(2, 6, 10, 0.12);
+      --surface-soft: #f1f9f8;
+      --surface-strong: #e6f6f5;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --nav-hover: rgba(14, 165, 164, 0.08);
+      --button-secondary-bg: #fbfcfb;
+      --button-secondary-hover: #f2f7f6;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #071217;
+      --surface: #0f1618;
+      --text: #e8eef2;
+      --muted: #8c98a5;
+      --primary: #34d399;
+      --primary-strong: #059669;
+      --border: rgba(118, 103, 79, 0.12);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      --surface-soft: #0b1313;
+      --surface-strong: #0e1817;
+      --header-bg: rgba(8, 12, 14, 0.92);
+      --nav-hover: rgba(16, 185, 129, 0.12);
+      --button-secondary-bg: #0f1919;
+      --button-secondary-hover: #162423;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: radial-gradient(circle at top left, rgba(14,165,164,0.06), transparent 20%), linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .logo i {
+      font-size: 1.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.24s ease;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 14px 30px rgba(11, 143, 135, 0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--primary-strong);
+    }
+
+    .btn-secondary {
+      background: var(--button-secondary-bg);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--button-secondary-hover);
+    }
+
+    nav.main-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(14, 165, 164, 0.06);
+      border-bottom: 1px solid rgba(14, 165, 164, 0.06);
+      box-shadow: 0 16px 34px rgba(2, 6, 10, 0.06);
+      backdrop-filter: blur(12px);
+      padding: 8px 0;
+    }
+
+    body[data-theme="dark"] nav.main-nav {
+      background: rgba(8, 12, 14, 0.92);
+      border-top: 1px solid rgba(16, 185, 129, 0.12);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.12);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-menu {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      list-style: none;
+      padding: 0 32px 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-menu li {
+      flex: 0 1 auto;
+    }
+
+    .nav-menu a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--primary);
+      background: var(--nav-hover);
+      transform: translateY(-1px);
+      border-color: rgba(14,165,164,0.18);
+    }
+
+    body[data-theme="dark"] .nav-menu a:hover,
+    body[data-theme="dark"] .nav-menu a.active {
+      border-color: rgba(96, 165, 250, 0.22);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    /* Banner / Hero */
+    .banner-section {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 420px);
+      gap: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      border-radius: 28px;
+      padding: 36px;
+      margin-bottom: 32px;
+      color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.2), transparent 22%), radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.1), transparent 18%);
+      pointer-events: none;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .banner-content h1 {
+      font-size: clamp(2rem, 3.5vw, 3.4rem);
+      line-height: 1.02;
+      font-weight: 800;
+      max-width: 720px;
+    }
+
+    .banner-content p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 640px;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+      opacity: 0.88;
+      letter-spacing: 0.01em;
+    }
+
+    .stat-card p {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .banner-visual {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .banner-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.18));
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      min-height: 320px;
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      background: #0e224f;
+    }
+
+    .slides {
+      width: 100%;
+      display: flex;
+      transition: transform 0.7s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      position: relative;
+      padding: 24px;
+      color: white;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      max-width: 780px;
+      z-index: 1;
+    }
+
+    .slide h2 {
+      font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+      margin-bottom: 8px;
+      line-height: 1.02;
+      font-weight: 800;
+    }
+
+    .slide p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      line-height: 1.75;
+      max-width: 800px;
+    }
+
+    .slide video,
+    .slide img {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .slider-controls {
+      position: absolute;
+      inset: auto 20px 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .slider-dot.active {
+      background: white;
+      transform: scale(1.2);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 90%);
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 10, 0.7);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: var(--text);
+      box-shadow: 0 10px 28px rgba(2, 6, 10, 0.35);
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto 32px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(14,165,164,0.08);
+      background: #fbfdfc;
+      color: var(--text);
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .feedback-form textarea {
+      min-height: 160px;
+    }
+
+    .feedback-form button {
+      width: fit-content;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .feedback-form button:hover {
+      background: var(--primary-strong);
+      transform: translateY(-1px);
+    }
+
+    .foundation-card {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .foundation-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 24px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .foundation-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .foundation-card-info h3 {
+      margin: 0;
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+
+    .foundation-card-info p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .achievement-card {
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 70px rgba(2, 6, 10, 0.12);
+    }
+
+    .achievement-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .achievement-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .achievement-body h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .achievement-body p {
+      margin: 0;
+      color: #58647b;
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .achievement-body a {
+      margin-top: auto;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .achievement-body a:hover {
+      color: var(--primary-strong);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    /* Cards Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(2, 6, 10, 0.16);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #f0f1f5, #e0e1e7);
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .card-text {
+      color: #54627a;
+      font-size: 0.975rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .card-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #f0f4fb;
+    }
+
+    .card-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .card-link:hover {
+      gap: 12px;
+      color: var(--primary-strong);
+    }
+
+    .card-header {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-header.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    }
+
+    .card-header.warning {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+
+    .card-header.success {
+      background: linear-gradient(135deg, #10b981, #0f766e);
+    }
+
+    .card-header.accent {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); /* warm amber */
+    }
+
+    .card-header.info {
+      background: linear-gradient(135deg, #34d399, #10b981); /* green-teal */
+    }
+
+    .card-header.danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .card-header i {
+      font-size: 2.2rem;
+      color: white;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-header i {
+      font-size: 1.9rem;
+      color: var(--primary);
+    }
+
+    /* Languages Section */
+    .languages-container {
+      margin-bottom: 32px;
+    }
+
+    .language-item {
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: center;
+    }
+
+    .language-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 26px 60px rgba(2, 6, 10, 0.12);
+    }
+
+    .language-photo {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      border-radius: 22px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .language-info {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .language-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .teacher-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .teacher-cred {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef4ff;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* Grid 2 Columns */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid rgba(14,165,164,0.06);
+      padding: 32px;
+      text-align: center;
+      color: #556276;
+      font-size: 0.95rem;
+      margin-top: 32px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .banner-section {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        padding: 14px 18px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-menu {
+        padding: 0 18px;
+        justify-content: center;
+      }
+
+      main {
+        padding: 18px 16px 40px;
+      }
+
+      .banner-section {
+        padding: 24px;
+      }
+
+      .banner-visual {
+        min-height: 220px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .language-item {
+        grid-template-columns: 100px 1fr;
+      }
+
+      .language-photo {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>IGS Academy</span>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-secondary"><i class="fas fa-moon"></i> Dark</button>
+        <button class="btn btn-secondary"><i class="fas fa-bell"></i> Notifikasi</button>
+        <a id="auth-button" href="login.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+      </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+      <ul class="nav-menu">
+        <li><a href="#karyawan" class="active"><i class="fas fa-users"></i> Menu</a></li>
+        <li><a href="#karier"><i class="fas fa-briefcase"></i> Karier</a></li>
+        <li><a href="#moodle"><i class="fas fa-book"></i> Moodle</a></li>
+        <li><a href="#ppdb"><i class="fas fa-edit"></i> PPDB</a></li>
+        <li><a href="#admin"><i class="fas fa-cog"></i> Administrasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Banner / Slider -->
+    <section class="slider" aria-label="Banner selebaran IGS Academy">
+      <div class="slides" id="slides">
+        <article class="slide">
+          <div class="slide-content">
+            <h2>Belajar Lebih Mudah dengan IGS Academy</h2>
+            <p>Pelajari seluruh layanan sekolah melalui satu portal terpadu untuk siswa, karyawan, alumni, dan orang tua.</p>
+            <div class="hero-actions">
+              <a href="#karyawan" class="btn btn-primary"><i class="fas fa-users"></i> Jelajahi Menu</a>
+              <a href="#ppdb" class="btn btn-secondary"><i class="fas fa-edit"></i> Daftar Sekarang</a>
+              <a href="login.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+            </div>
+          </div>
+          <img src="https://via.placeholder.com/760x420?text=IGS+Academy" alt="Layanan terpadu IGS Academy">
+        </article>
+        <article class="slide">
+          <div class="slide-content">
+            <h2>Karier & Peluang Magang</h2>
+            <p>Dapatkan informasi lowongan pekerjaan dan program magang dari IGS dan mitra industri terkemuka.</p>
+          </div>
+          <img src="https://via.placeholder.com/760x420?text=Karier+IGS+Academy" alt="Karier IGS Academy">
+        </article>
+        <article class="slide">
+          <div class="slide-content">
+            <h2>Moodle IGS Selalu Siap</h2>
+            <p>Akses materi, tugas, dan ujian kapan saja melalui platform Moodle resmi IGS.</p>
+          </div>
+        </article>
+        <article class="slide">
+          <div class="slide-content">
+            <h2>Prestasi Siswa & Alumni</h2>
+            <p>Rayakan prestasi IGS diterima di universitas bergengsi dan juara lomba nasional maupun internasional.</p>
+          </div>
+          <img src="img/0d53ef4297137f46254e490a860496c1.jpeg" alt="Prestasi siswa IGS Academy">
+        </article>
+      </div>
+      <div class="slider-controls" id="slider-controls"></div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="karyawan">
+      <div class="section-header">
+        <i class="fas fa-th-large"></i>
+        <div>
+          <h2>Menu Utama</h2>
+          <p class="section-subtitle">Akses cepat ke data karyawan, staff, siswa, dan alumni dalam satu tampilan modern.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <img src="https://via.placeholder.com/600x180?text=Karyawan" alt="Karyawan" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title"><i class="fas fa-user-tie"></i> Karyawan</h3>
+            <p class="card-text"><strong>Foto</strong> - Tampilan profil dan identitas karyawan.</p>
+            <p class="card-text"><strong>Jabatan</strong> - Posisi di lingkungan sekolah.</p>
+            <p class="card-text"><strong>Tahun Bekerja</strong> - Lama pengabdian dan pengalaman kerja.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Lihat Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/600x180?text=Staff" alt="Staff" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title"><i class="fas fa-id-card"></i> Staff</h3>
+            <p class="card-text"><strong>Foto</strong> - Profil staff administrasi dan pendukung.</p>
+            <p class="card-text"><strong>Jabatan</strong> - Tugas dan fungsi setiap staff.</p>
+            <p class="card-text"><strong>Tahun Bekerja</strong> - Pengalaman di IGS.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Lihat Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/600x180?text=Siswa" alt="Siswa" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title"><i class="fas fa-user-graduate"></i> Siswa</h3>
+            <p class="card-text"><strong>Foto</strong> - Foto siswa dan profil akademik.</p>
+            <p class="card-text"><strong>Jabatan</strong> - Organisasi dan peran siswa di sekolah.</p>
+            <p class="card-text"><strong>Tahun Bekerja</strong> - Lama studi di IGS.</p>
+            <p class="card-text"><strong>Hobi</strong> - Minat dan bakat siswa.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Lihat Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/600x180?text=Alumni" alt="Alumni" class="card-img">
+          <div class="card-body">
+            <h3 class="card-title"><i class="fas fa-scroll"></i> Alumni</h3>
+            <p class="card-text"><strong>Foto</strong> - Profil alumni IGS.</p>
+            <p class="card-text"><strong>Nama</strong> - Nama alumni berprestasi.</p>
+            <p class="card-text"><strong>Tahun Masuk</strong> - Angkatan studi.</p>
+            <p class="card-text"><strong>Universitas / Pekerjaan</strong> - Perjalanan karier terbaru.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Lihat Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karier Section -->
+    <section id="karier">
+      <div class="section-header">
+        <i class="fas fa-briefcase"></i>
+        <div>
+          <h2>Karier</h2>
+          <p class="section-subtitle">Informasi lowongan pekerjaan dan program pengembangan bagi karyawan serta lulusan IGS.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header primary">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Lowongan Pekerjaan IGS</h3>
+          <p class="card-text">Temukan peluang kerja di lingkungan IGS, mulai dari guru, staff, hingga mitra kerja profesional.</p>
+          <div class="card-footer">
+            <a href="#" class="card-link">Detail Karier <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moodle Section -->
+    <section id="moodle">
+      <div class="section-header">
+        <i class="fas fa-book"></i>
+        <div>
+          <h2>Moodle IGS</h2>
+          <p class="section-subtitle">Akses langsung ke sistem Moodle resmi untuk materi, tugas, dan komunikasi pembelajaran.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header warning">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Platform Moodle</h3>
+          <p class="card-text">Buka Moodle IGS untuk mengikuti pembelajaran digital, mengumpulkan tugas, dan melihat pengumuman penting.</p>
+          <div class="card-footer">
+            <a href="https://moodle.igs.my.id" target="_blank" class="card-link">Buka Moodle <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PPDB Section -->
+    <section id="ppdb">
+      <div class="section-header">
+        <i class="fas fa-edit"></i>
+        <div>
+          <h2>PPDB</h2>
+          <p class="section-subtitle">Layanan pendaftaran online dan cek status kelulusan peserta didik baru.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header success">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Daftar PPDB</h3>
+            <p class="card-text">Isi formulir online untuk menjadi calon peserta didik baru di Ignatius Global School.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header accent">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Cek Kelulusan</h3>
+            <p class="card-text">Periksa hasil seleksi dengan memasukkan nomor peserta dan tanggal lahir secara cepat.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Cek Status <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Administrasi Section -->
+    <section id="admin">
+      <div class="section-header">
+        <i class="fas fa-cog"></i>
+        <div>
+          <h2>Administrasi</h2>
+          <p class="section-subtitle">Kelola profil pengguna dan baca informasi update dari manajemen IGS.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header info">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Profil</h3>
+            <p class="card-text">Ubah informasi akun, perbarui data pribadi, dan kelola preferensi pengguna.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Edit Profil <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header danger">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Berita & Update</h3>
+            <p class="card-text">Ikuti pengumuman terbaru dan informasi penting dari sekolah dan yayasan.</p>
+            <div class="card-footer">
+              <a href="#" class="card-link">Baca Berita <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bahasa Asing Section -->
+    <section id="bahasa" class="languages-container">
+      <div class="section-header">
+        <i class="fas fa-language"></i>
+        <div>
+          <h2>Bahasa Asing</h2>
+          <p class="section-subtitle">Guru bahasa asing profesional dengan pengalaman internasional.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="language-item">
+          <img src="https://thispersondoesnotexist.com/image" alt="Foto guru AI generatif" class="language-photo">
+          <div class="language-info">
+            <div class="language-name">English</div>
+            <div class="teacher-name">Mr. James Smith</div>
+            <div class="teacher-cred"><i class="fas fa-certificate"></i> Sertifikasi IELTS | 10 tahun pengalaman</div>
+            <span class="badge"><i class="fas fa-star"></i> Recommended</span>
+          </div>
+        </div>
+        <div class="language-item">
+          <img src="https://via.placeholder.com/140x140?text=Français" alt="Français" class="language-photo">
+          <div class="language-info">
+            <div class="language-name">Français</div>
+            <div class="teacher-name">Mme. Marie Dupont</div>
+            <div class="teacher-cred"><i class="fas fa-globe"></i> Native Speaker | 8 tahun pengalaman</div>
+            <span class="badge"><i class="fas fa-users"></i> Popular</span>
+          </div>
+        </div>
+        <div class="language-item">
+          <img src="https://via.placeholder.com/140x140?text=Deutsch" alt="Deutsch" class="language-photo">
+          <div class="language-info">
+            <div class="language-name">Deutsch</div>
+            <div class="teacher-name">Prof. Hans Müller</div>
+            <div class="teacher-cred"><i class="fas fa-certificate"></i> Sertifikasi Goethe | 12 tahun pengalaman</div>
+            <span class="badge"><i class="fas fa-award"></i> Expert</span>
+          </div>
+        </div>
+        <div class="language-item">
+          <img src="https://via.placeholder.com/140x140?text=日本語" alt="日本語" class="language-photo">
+          <div class="language-info">
+            <div class="language-name">日本語</div>
+            <div class="teacher-name">Sensei Yuki Tanaka</div>
+            <div class="teacher-cred"><i class="fas fa-globe"></i> Native Speaker | 6 tahun pengalaman</div>
+            <span class="badge"><i class="fas fa-chart-line"></i> Growing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ketua Yayasan Section -->
+    <section id="yayasan">
+      <div class="section-header">
+        <i class="fas fa-university"></i>
+        <div>
+          <h2>Ketua Yayasan</h2>
+          <p class="section-subtitle">Pemimpin yang mengarahkan visi dan misi Ignatius Global School.</p>
+        </div>
+      </div>
+      <div class="foundation-card">
+        <img src="https://via.placeholder.com/140x140?text=Ketua+Yayasan" alt="Ketua Yayasan">
+        <div class="foundation-card-info">
+          <h3>Dr. Antonius Wijaya</h3>
+          <p>Dr. Antonius Wijaya memimpin Yayasan dengan pengalaman lebih dari 20 tahun di bidang pendidikan dan pengembangan kurikulum berbasis karakter.</p>
+          <p>Fokus beliau adalah meningkatkan kualitas siswa melalui bimbingan personal, inovasi teknologi pembelajaran, dan kolaborasi internasional.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prestasi Section -->
+    <section id="prestasi">
+      <div class="section-header">
+        <i class="fas fa-trophy"></i>
+        <div>
+          <h2>Prestasi IGS</h2>
+          <p class="section-subtitle">Siswa berprestasi, juara lomba, dan alumni yang diterima di universitas ternama.</p>
+        </div>
+      </div>
+      <div class="achievement-grid">
+        <article class="achievement-card">
+          <img src="https://via.placeholder.com/400x200?text=Olimpiade+Sains" alt="Olimpiade Sains">
+          <div class="achievement-body">
+            <h3>Juara 1 Olimpiade Sains</h3>
+            <p>Tim IGS meraih juara pertama di Olimpiade Sains Nasional tingkat SMA dengan prestasi cemerlang di bidang matematika dan fisika.</p>
+            <a href="prestasi-detail.html">Lihat Detail <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="achievement-card">
+          <img src="https://via.placeholder.com/400x200?text=Universitas+Ternama" alt="Universitas Ternama">
+          <div class="achievement-body">
+            <h3>Alumni Diterima Universitas</h3>
+            <p>Alumni IGS diterima di universitas ternama dalam negeri dan luar negeri, membuktikan kualitas pendidikan dan pendampingan karier.</p>
+            <a href="prestasi-detail.html">Lihat Detail <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="achievement-card">
+          <img src="https://via.placeholder.com/400x200?text=Lomba+Debat" alt="Lomba Debat">
+          <div class="achievement-body">
+            <h3>Juara Lomba Debat</h3>
+            <p>Delegasi IGS meraih juara dalam kompetisi debat antar sekolah, menonjolkan kemampuan retorika dan analisis kritis siswa.</p>
+            <a href="prestasi-detail.html">Lihat Detail <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galeri Informasi Section -->
+    <section id="galeri">
+      <div class="section-header">
+        <i class="fas fa-images"></i>
+        <div>
+          <h2>Informasi IGS</h2>
+          <p class="section-subtitle">Kumpulan foto fasilitas dan kegiatan IGS yang dapat diperbesar saat diklik.</p>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card" data-image="https://via.placeholder.com/900x600?text=Lapangan+Sekolah">
+          <img src="https://via.placeholder.com/400x250?text=Lapangan+Sekolah" alt="Lapangan Sekolah">
+          <div class="gallery-caption">Lapangan Sekolah</div>
+        </div>
+        <div class="gallery-card" data-image="https://via.placeholder.com/900x600?text=Laboratorium">
+          <img src="https://via.placeholder.com/400x250?text=Laboratorium" alt="Laboratorium">
+          <div class="gallery-caption">Laboratorium</div>
+        </div>
+        <div class="gallery-card" data-image="https://via.placeholder.com/900x600?text=Perpustakaan">
+          <img src="https://via.placeholder.com/400x250?text=Perpustakaan" alt="Perpustakaan">
+          <div class="gallery-caption">Perpustakaan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kritik dan Saran Section -->
+    <section id="kritik-saran">
+      <div class="section-header">
+        <i class="fas fa-comment-dots"></i>
+        <div>
+          <h2>Kritik dan Saran</h2>
+          <p class="section-subtitle">Sampaikan masukan Anda agar IGS Academy terus berkembang menjadi lebih baik.</p>
+        </div>
+      </div>
+      <form class="feedback-form">
+        <input type="text" placeholder="Nama" aria-label="Nama" required>
+        <input type="email" placeholder="Alamat email" aria-label="Alamat email" required>
+        <textarea placeholder="Pesan" aria-label="Pesan" required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="image-modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <img src="" alt="Foto lebih besar" id="modal-image">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="section-header" style="justify-content:center;">
+      <i class="fas fa-school"></i>
+      <div>
+        <h2>Ignatius Global School</h2>
+      </div>
+    </div>
+    <p>IGS Academy | Ignatius Global School</p>
+    <p>Ikuti kami di media sosial untuk update paling baru.</p>
+    <p>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      &nbsp; <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </p>
+    <p>&copy; 2026 IGS Academy. Semua hak dilindungi.</p>
+  </footer>
+  <script>
+    const slides = document.getElementById('slides');
+    const controls = document.getElementById('slider-controls');
+    const slideCount = slides.children.length;
+    let currentSlide = 0;
+
+    function renderDots() {
+      controls.innerHTML = '';
+      for (let i = 0; i < slideCount; i += 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slider-dot' + (i === currentSlide ? ' active' : '');
+        dot.addEventListener('click', () => {
+          currentSlide = i;
+          updateSlider();
+        });
+        controls.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+      controls.querySelectorAll('.slider-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slideCount;
+      updateSlider();
+    }
+
+    renderDots();
+    setInterval(nextSlide, 6500);
+
+    const galleryItems = document.querySelectorAll('.gallery-card');
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalClose = document.getElementById('modal-close');
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const source = item.dataset.image;
+        modalImage.src = source;
+        imageModal.classList.add('open');
+        imageModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      imageModal.classList.remove('open');
+      imageModal.setAttribute('aria-hidden', 'true');
+      modalImage.src = '';
+    });
+
+    imageModal.addEventListener('click', (event) => {
+      if (event.target === imageModal) {
+        modalClose.click();
+      }
+    });
+
+    document.querySelector('.feedback-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      alert('Terima kasih atas kritik dan saran Anda.');
+      event.target.reset();
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const storedTheme = localStorage.getItem('igs-theme');
+    const body = document.body;
+
+    function updateThemeButton() {
+      const isDark = body.dataset.theme === 'dark';
+      themeToggle.innerHTML = `<i class="fas ${isDark ? 'fa-sun' : 'fa-moon'}"></i> ${isDark ? 'Light' : 'Dark'}`;
+    }
+
+    function setTheme(theme) {
+      body.dataset.theme = theme;
+      localStorage.setItem('igs-theme', theme);
+      updateThemeButton();
+    }
+
+    const authButton = document.getElementById('auth-button');
+    const storedLogin = localStorage.getItem('igs-logged-in') === 'true';
+    const storedUsername = localStorage.getItem('igs-username') || '';
+
+    function updateAuthButton() {
+      if (storedLogin) {
+        authButton.href = 'moodle.html';
+        authButton.className = 'btn btn-secondary';
+        authButton.innerHTML = `<i class="fas fa-user-circle"></i> ${storedUsername || 'Profil'}`;
+      } else {
+        authButton.href = 'login.html';
+        authButton.className = 'btn btn-primary';
+        authButton.innerHTML = `<i class="fas fa-sign-in-alt"></i> Masuk`;
+      }
+    }
+
+    if (storedTheme) {
+      setTheme(storedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    updateAuthButton();
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(body.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
